@@ -80,24 +80,11 @@ end
 %% Select CTD stations for transect
 % Choose one of the following transect options:
 
-% Option 1: Mid transect (stations 85-98)
-eastil = 85; 
+% Station indices of the SE section for the cruise being processed.
+% Distances are always measured from the section origin defined above
+% (60.1022 N, 43.1189 W), so all years share the same x coordinate.
+eastil = 85;
 eastir = 98;
-eastlon_orig = -43.085; 
-eastlat_orig = 60.1384;
-
-% Option 2: North/trough transect (stations 105-116)
-% eastil = 105;
-% eastir = 116;
-% eastlon_orig = -43.0975;
-% eastlat_orig = 60.2343;
-
-% Option 3: South transect (stations 65-75, 81-83)
-% indseceast = [65:75 81:83];
-% eastlon_orig = -43.11;
-% eastlat_orig = 60.0967;
-% eastlon = [lonmat(65:75) lonmat(81:83)]';
-% eastlat = [latmat(65:75) latmat(81:83)]';
 
 %% Extract station coordinates
 indseceast = [eastil:eastir];
@@ -263,6 +250,11 @@ temp_gridded_f = fillNaNsrow(temp_gridded);
 salt_gridded_f = fillNaNsrow(salt_gridded);
 
 % Fill velocity using decay-based interpolation
+% Fill ADCP gaps (near surface and seafloor) with exponentially weighted
+% nearest values. Decay lengths are in grid cells: 60 rows x 2 m = 120 m
+% vertically, 100 columns x 0.1 km = 10 km horizontally. Above the
+% shallowest valid bin this carries the top velocity up to the surface
+% (approximately zero shear in the unsampled layer).
 v_gridded_f = fillNaNsWithDecay(v_gridded, 60, 100);
 
 % Apply smoothing and mask below seafloor

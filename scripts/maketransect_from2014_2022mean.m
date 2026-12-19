@@ -282,6 +282,8 @@ end
 sigma_gridded_f = fillNaNsrow(sigma_gridded);
 temp_gridded_f = fillNaNsrow(temp_gridded);
 salt_gridded_f = fillNaNsrow(salt_gridded);
+% Gap fill: decay lengths 60 rows x 2 m = 120 m vertically,
+% 100 columns x 0.1 km = 10 km horizontally (see maketransect.m)
 v_gridded_f = fillNaNsWithDecay(v_gridded, 60, 100);
 
 sigma_gridded_s = fillNaNsrow(smooth2a(sigma_gridded_f, 5, 5)) .* ebathmasknew;

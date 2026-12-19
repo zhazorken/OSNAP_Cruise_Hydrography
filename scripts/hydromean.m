@@ -17,14 +17,16 @@
 %   - meangrid.mat - Contains mean fields and grid parameters
 %
 % GRID PARAMETERS:
-%   - Vertical: 2m resolution, starts at 1500m depth
-%   - Horizontal: 0.25 km resolution, extends to 90 km
+%   - Yearly input grids: 2 m vertical, 0.25 km horizontal
+%   - The last zbegind+1 vertical levels and the first 90 km are retained
+%   - The mean product is then interpolated to 0.1 km (100 m) horizontal
+%     spacing in maketransect_from2014_2022mean.m
 %
 
 
 %% Set grid parameters
-zbegind = 1500;  % Starting depth index (to focus on upper ocean)
-xend = 90 * 4;   % Horizontal extent (90 km at 0.25 km resolution)
+zbegind = 1500;  % Number of vertical levels retained (minus one), 2 m each
+xend = 90 * 4;   % Horizontal extent: 90 km at the 0.25 km yearly grid spacing
 
 % Define file list for multi-year average
 filelist = {'2014grid.mat', '2016grid.mat', '2018grid.mat', ...
